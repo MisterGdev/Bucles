@@ -6,17 +6,23 @@ public class Aplicacion {
 	
 	public Aplicacion() {
 		//menu();
-		esPrimo(8);
+		//esPrimo(8);
+		comprobarContrasenia("");
 	}
 	
 	public void menu() {
-		System.out.println("Introduce un número del 1 al 10 para elegir que hacer:");
+		Scanner teclado = new Scanner(System.in);
+		int opcion;
+		
+		do { 
+		System.out.println("Introduce un número del 1 al 3 para elegir que hacer:");
 		System.out.println("1.) Sacar la tabla de multiplicar de un número.");
 		System.out.println("2.) Dividir.");
 		System.out.println("3.) Cuenta atrás de un número positivo.");
+		System.out.println("4.) ¿El número es primo?.");
+		System.out.println("0.) Salir del programa.");
 		
-		Scanner teclado = new Scanner(System.in);
-		int opcion = teclado.nextInt();
+		opcion = teclado.nextInt();
 		
 		switch(opcion) {
 		
@@ -37,9 +43,15 @@ public class Aplicacion {
 			int contador = teclado.nextInt();
 			cuentaAtras(contador);
 			break;
+		case 4:
+			System.out.println("Introduce un número para saber si es primo.");
+			int primo = teclado.nextInt();
+			esPrimo(primo);
+			break;
 		default:
-			System.out.println("ERROR.");
+			System.out.println("Programa finalizado.");
 		}
+	} while (opcion >= 1 && opcion <= 3);
 	}
 	
 	//BUCLE WHILE
@@ -72,7 +84,7 @@ public class Aplicacion {
 		return contador;
 	}
 	
-	public void esPrimo(int numero) {
+	/*public void esPrimo(int numero) {
 		int primo = numero;
 		int modulo = numero - 1;
 		int resultado = numero % modulo;
@@ -80,17 +92,51 @@ public class Aplicacion {
 		
 		while(modulo > 1) {
 			if(resultado == 0) {
-				System.out.println("Es divisible por " + modulo);
+				System.out.println("No es primo");
 			} else {
 				System.out.println(primo + " es un número primo.");
 			}
 			modulo--; 
+		} 
+	}*/
+	
+	public static boolean esPrimo(int numero) {
+		boolean esPrimo = true;
+		int contador = numero - 1;
+		while(contador > 1) {
+			if(numero % contador == 0)
+				esPrimo = false;
+			contador --;
+		}
+		return esPrimo;
+	}
+	
+	public void comprobarContrasenia(String password) {
+		String contrasenia = "hola";
+		int intento = 0;
+		Scanner passwordTeclado = new Scanner(System.in);
+		
+		while(password != contrasenia) {
+			intento ++;
+			System.out.println("Introduce la contraseña de nuevo.");
+			password = passwordTeclado.next();
+		}
+		if(passwordTeclado.next().equals(contrasenia)) {
+			System.out.println("Contraseña correcta, te han hecho falta " + intento + " intentos.");
 		}
 	}
+	
+	/*public void factorial(int numero) {
+		int contador = numero - 1;
+		
+		while (contador >1) {
+			
+			contador * numero;
+		}
+	}*/
 
 	public static void main(String[] args) {
 		Aplicacion app = new Aplicacion();
-
 	}
 
 }
